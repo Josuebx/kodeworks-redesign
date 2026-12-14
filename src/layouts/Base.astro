@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description?: string; current?: string }
+const {
+  title,
+  description = 'KodeWorks er en gjeng teknologer som tror på verdiskapning gjennom åpenhet, kompetanse og dedikasjon. Utvikling, team og AI fra Oslo og Trondheim.',
+  current,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#254333" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/site/oslo-kontor.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/NON-Natural-Grotesk-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/NON-Natural-Grotesk-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Hopp til innhold</a>
+    <Header current={current} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      // Reveal-on-scroll, runs once per element.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

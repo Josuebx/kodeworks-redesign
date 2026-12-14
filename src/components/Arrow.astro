@@ -1,0 +1,9 @@
+---
+interface Props { dir?: 'right' | 'up-right' }
+const { dir = 'right' } = Astro.props;
+---
+{dir === 'right' ? (
+  <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+) : (
+  <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5"/></svg>
+)}

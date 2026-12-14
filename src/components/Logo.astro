@@ -1,0 +1,7 @@
+---
+import raw from '../assets/logo.svg?raw';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const svg = raw.replace('<svg ', `<svg class="logo ${cls}" role="img" aria-label="KodeWorks" focusable="false" `);
+---
+<Fragment set:html={svg} />

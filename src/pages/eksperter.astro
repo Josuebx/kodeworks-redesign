@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Offices from '../components/Offices.astro';
+import ContactSection from '../components/ContactSection.astro';
+import people from '../data/people.json';
+
+const socialLabel: Record<string, string> = { github: 'GitHub', linkedin: 'LinkedIn' };
+---
+<Base title="Våre eksperter | KodeWorks" current="eksperter"
+  description="Møt teknologene i KodeWorks: utviklere og rådgivere i Oslo og Trondheim.">
+  <section class="page-hero container">
+    <nav class="crumbs" aria-label="Brødsmuler"><a href="/">KodeWorks</a><span aria-hidden="true">/</span><span>Eksperter</span></nav>
+    <div class="page-hero-grid">
+      <h1>Våre <em>eksperter</em></h1>
+      <p class="lead" data-reveal>Vi er en gjeng teknologer som tror på verdiskapning gjennom åpenhet, kompetanse og dedikasjon. Her er menneskene som står bak prosjektene.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: var(--section)" aria-label="Ekspertliste">
+    <div class="toolbar">
+      <label class="search">
+        <span class="visually-hidden">Søk etter navn eller prosjekt</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <input type="search" placeholder="Søk etter navn eller prosjekt" autocomplete="off" data-search />
+      </label>
+      <p class="result-count" aria-live="polite" data-result-count>{people.length} eksperter</p>
+    </div>
+
+    <ul class="expert-grid">
+      {people.map((p) => (
+        <li class="ecard" id={p.slug} data-ecard data-text={`${p.name} ${p.projects.map((x) => x.label).join(' ')}`}>
+          <div class="media"><img src={p.image} alt={p.name} width="720" height="900" loading="lazy" decoding="async" /></div>
+          <h2 class="ecard-name">{p.name}</h2>
+          <a class="ecard-mail" href={`mailto:${p.email}`}>{p.email}</a>
+          {p.projects.length > 0 && (
+            <ul class="ecard-projects" aria-label={`Prosjekter ${p.firstName} har jobbet med`}>
+              {p.projects.map((x) => (
+                <li>{x.isProject ? <a class="tag tag-link" href={`/prosjekter#${x.slug}`}>{x.name}</a> : <span class="tag">{x.label}</span>}</li>
+              ))}
+            </ul>
+          )}
+          {p.socials.length > 0 && (
+            <ul class="socials">
+              {p.socials.map((s) => (
+                <li><a href={s.url} target="_blank" rel="noopener">{socialLabel[s.type] ?? s.type} <Arrow dir="up-right" /></a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="empty-state" data-empty hidden>
+      <p>Ingen treff. Prøv et annet navn eller prosjekt.</p>
+      <button type="button" class="btn btn-outline" data-clear>Vis alle eksperter</button>
+    </div>
+  </section>
+
+  <Offices />
+  <ContactSection />
+</Base>
+
+<script>
+  const norm = (s: string) => s.toLowerCase()
+    .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  const input = document.querySelector<HTMLInputElement>('[data-search]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-ecard]'));
+  const index = cards.map((c) => norm(c.dataset.text || ''));
+  const count = document.querySelector<HTMLElement>('[data-result-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+  function apply() {
+    const terms = norm(input?.value || '').split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach((card, i) => {
+      const match = terms.every((t) => index[i].includes(t));
+      card.hidden = !match;
+      if (match) n++;
+    });
+    if (count) count.textContent = `${n} ${n === 1 ? 'ekspert' : 'eksperter'}`;
+    if (empty) empty.hidden = n > 0;
+  }
+  input?.addEventListener('input', apply);
+  document.querySelector('[data-clear]')?.addEventListener('click', () => {
+    if (input) { input.value = ''; apply(); input.focus(); }
+  });
+
+  // Highlight a person when arriving from a link such as /eksperter#eirik-larsen
+  function highlight() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const card = document.getElementById(id);
+    if (!card || !card.hasAttribute('data-ecard')) return;
+    card.classList.add('is-highlight');
+    window.setTimeout(() => card.classList.remove('is-highlight'), 2600);
+  }
+  window.addEventListener('hashchange', highlight);
+  highlight();
+</script>

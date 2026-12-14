@@ -1,0 +1,8 @@
+---
+// KodeWorks "KW" symbol, coloured with currentColor.
+import raw from '../assets/isotype.svg?raw';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const svg = raw.replace('<svg ', `<svg class="${cls}" aria-hidden="true" focusable="false" `);
+---
+<Fragment set:html={svg} />

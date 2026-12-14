@@ -1,0 +1,372 @@
+[
+ {
+  "slug": "john-hagen",
+  "name": "John Hagen",
+  "firstName": "John",
+  "email": "john@kodeworks.no",
+  "image": "/images/people/john-hagen.jpg",
+  "projects": [
+   {
+    "name": "KLP",
+    "slug": "klp",
+    "isProject": true,
+    "label": "KLP"
+   },
+   {
+    "name": "Remarkable",
+    "slug": "remarkable",
+    "isProject": true,
+    "label": "Remarkable"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "aleksander-skraastad",
+  "name": "Aleksander Skraastad",
+  "firstName": "Aleksander",
+  "email": "aleksander@kodeworks.no",
+  "image": "/images/people/aleksander-skraastad.jpg",
+  "projects": [
+   {
+    "name": "Administration",
+    "slug": "administration",
+    "isProject": false,
+    "label": "Administrasjon"
+   },
+   {
+    "name": "Statkraft",
+    "slug": "statkraft",
+    "isProject": true,
+    "label": "Statkraft"
+   },
+   {
+    "name": "DNB",
+    "slug": "dnb",
+    "isProject": true,
+    "label": "DNB"
+   }
+  ],
+  "socials": [
+   {
+    "type": "github",
+    "url": "https://github.com/myth"
+   },
+   {
+    "type": "linkedin",
+    "url": "https://www.linkedin.com/in/aleksander-skraastad/"
+   }
+  ]
+ },
+ {
+  "slug": "vegard-stengrundet",
+  "name": "Vegard Stengrundet",
+  "firstName": "Vegard",
+  "email": "vegard@kodeworks.no",
+  "image": "/images/people/vegard-stengrundet.jpg",
+  "projects": [
+   {
+    "name": "Sunlit Sea",
+    "slug": "sunlitsea",
+    "isProject": true,
+    "label": "Sunlit Sea"
+   },
+   {
+    "name": "Digital tvilling-teknologi",
+    "slug": "digital-tvilling-teknologi",
+    "isProject": true,
+    "label": "Digital tvilling-teknologi"
+   },
+   {
+    "name": "Kongsberg",
+    "slug": "kongsberg",
+    "isProject": true,
+    "label": "Kongsberg"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "pal-nodseth",
+  "name": "Pål Nødseth",
+  "firstName": "Pål",
+  "email": "paal.nodseth@kodeworks.no",
+  "image": "/images/people/pal-nodseth.jpg",
+  "projects": [
+   {
+    "name": "Digital tvilling-teknologi",
+    "slug": "digital-tvilling-teknologi",
+    "isProject": true,
+    "label": "Digital tvilling-teknologi"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "thomas-ax-gulbrandsrod",
+  "name": "Thomas Ax Gulbrandsrød",
+  "firstName": "Thomas Ax",
+  "email": "thomas@kodeworks.no",
+  "image": "/images/people/thomas-ax-gulbrandsrod.jpg",
+  "projects": [
+   {
+    "name": "Sunlit Sea",
+    "slug": "sunlitsea",
+    "isProject": true,
+    "label": "Sunlit Sea"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "filip-henrik-larsen",
+  "name": "Filip Henrik Larsen",
+  "firstName": "Filip Henrik",
+  "email": "filip.larsen@kodeworks.no",
+  "image": "/images/people/filip-henrik-larsen.jpg",
+  "projects": [
+   {
+    "name": "Kongsberg",
+    "slug": "kongsberg",
+    "isProject": true,
+    "label": "Kongsberg"
+   }
+  ],
+  "socials": [
+   {
+    "type": "linkedin",
+    "url": "https://www.linkedin.com/in/filip-henrik-larsen-755a5a137/"
+   }
+  ]
+ },
+ {
+  "slug": "jan-marius-vatle",
+  "name": "Jan-Marius Vatle",
+  "firstName": "Jan-Marius",
+  "email": "janmarius@kodeworks.no",
+  "image": "/images/people/jan-marius-vatle.jpg",
+  "projects": [
+   {
+    "name": "Sunlit Sea",
+    "slug": "sunlitsea",
+    "isProject": true,
+    "label": "Sunlit Sea"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "dee-roberts",
+  "name": "Dee Roberts",
+  "firstName": "Dee",
+  "email": "dee@kodeworks.no",
+  "image": "/images/people/dee-roberts.jpg",
+  "projects": [
+   {
+    "name": "Inatur",
+    "slug": "inatur",
+    "isProject": true,
+    "label": "Inatur"
+   }
+  ],
+  "socials": [
+   {
+    "type": "linkedin",
+    "url": "https://www.linkedin.com/in/deerob4/"
+   }
+  ]
+ },
+ {
+  "slug": "joachim-spange",
+  "name": "Joachim Spange",
+  "firstName": "Joachim",
+  "email": "joachim.spange@kodeworks.no",
+  "image": "/images/people/joachim-spange.jpg",
+  "projects": [],
+  "socials": []
+ },
+ {
+  "slug": "sindre-stephansen",
+  "name": "Sindre Stephansen",
+  "firstName": "Sindre",
+  "email": "sindre@kodeworks.no",
+  "image": "/images/people/sindre-stephansen.jpg",
+  "projects": [
+   {
+    "name": "SkandiaEnergi",
+    "slug": "skandiaenergi",
+    "isProject": true,
+    "label": "SkandiaEnergi"
+   },
+   {
+    "name": "THALES Norway",
+    "slug": "thalesnorway",
+    "isProject": true,
+    "label": "THALES Norway"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "eirik-larsen",
+  "name": "Eirik Larsen",
+  "firstName": "Eirik",
+  "email": "eirik@kodeworks.no",
+  "image": "/images/people/eirik-larsen.jpg",
+  "projects": [
+   {
+    "name": "Rettshåndhevelsesbyrå",
+    "slug": "lawenforcementagency",
+    "isProject": true,
+    "label": "Rettshåndhevelsesbyrå"
+   },
+   {
+    "name": "Sunlit Sea",
+    "slug": "sunlitsea",
+    "isProject": true,
+    "label": "Sunlit Sea"
+   },
+   {
+    "name": "Avinor",
+    "slug": "avinor",
+    "isProject": true,
+    "label": "Avinor"
+   },
+   {
+    "name": "TechnipFMC",
+    "slug": "technipfmc",
+    "isProject": true,
+    "label": "TechnipFMC"
+   },
+   {
+    "name": "Møller IT",
+    "slug": "mollerit",
+    "isProject": true,
+    "label": "Møller IT"
+   },
+   {
+    "name": "Thomson Reuters",
+    "slug": "thomsonreuters",
+    "isProject": true,
+    "label": "Thomson Reuters"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "nina-aalberg-johannessen",
+  "name": "Nina Aalberg Johannessen",
+  "firstName": "Nina",
+  "email": "nina@kodeworks.no",
+  "image": "/images/people/nina-aalberg-johannessen.jpg",
+  "projects": [
+   {
+    "name": "Administration",
+    "slug": "administration",
+    "isProject": false,
+    "label": "Administrasjon"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "brage-wichstrom",
+  "name": "Brage Wichstrøm",
+  "firstName": "Brage",
+  "email": "brage.wichstrom@kodeworks.no",
+  "image": "/images/people/brage-wichstrom.jpg",
+  "projects": [],
+  "socials": []
+ },
+ {
+  "slug": "lasse-holanger",
+  "name": "Lasse Holanger",
+  "firstName": "Lasse",
+  "email": "lasse@kodeworks.no",
+  "image": "/images/people/lasse-holanger.jpg",
+  "projects": [
+   {
+    "name": "Administration",
+    "slug": "administration",
+    "isProject": false,
+    "label": "Administrasjon"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "elias-kristoffer-bruvik",
+  "name": "Elias Kristoffer Bruvik",
+  "firstName": "Elias Kristoffer",
+  "email": "elias.bruvik@kodeworks.no",
+  "image": "/images/people/elias-kristoffer-bruvik.jpg",
+  "projects": [],
+  "socials": []
+ },
+ {
+  "slug": "eirik-blekesaune",
+  "name": "Eirik Blekesaune",
+  "firstName": "Eirik",
+  "email": "eirik.blekesaune@kodeworks.no",
+  "image": "/images/people/eirik-blekesaune.jpg",
+  "projects": [
+   {
+    "name": "Inatur",
+    "slug": "inatur",
+    "isProject": true,
+    "label": "Inatur"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "simen-moen-storvik",
+  "name": "Simen Moen Storvik",
+  "firstName": "Simen",
+  "email": "simen@kodeworks.no",
+  "image": "/images/people/simen-moen-storvik.jpg",
+  "projects": [
+   {
+    "name": "Inatur",
+    "slug": "inatur",
+    "isProject": true,
+    "label": "Inatur"
+   },
+   {
+    "name": "Sunlit Sea",
+    "slug": "sunlitsea",
+    "isProject": true,
+    "label": "Sunlit Sea"
+   },
+   {
+    "name": "Sesam",
+    "slug": "sesam",
+    "isProject": true,
+    "label": "Sesam"
+   }
+  ],
+  "socials": []
+ },
+ {
+  "slug": "orjan-bostad-vesterlid",
+  "name": "Ørjan Bostad Vesterlid",
+  "firstName": "Ørjan",
+  "email": "orjan@kodeworks.no",
+  "image": "/images/people/orjan-bostad-vesterlid.jpg",
+  "projects": [
+   {
+    "name": "lildog with lilbit",
+    "slug": "lildog-with-lilbit",
+    "isProject": true,
+    "label": "lildog with lilbit"
+   },
+   {
+    "name": "SkandiaEnergi",
+    "slug": "skandiaenergi",
+    "isProject": true,
+    "label": "SkandiaEnergi"
+   }
+  ],
+  "socials": []
+ }
+]

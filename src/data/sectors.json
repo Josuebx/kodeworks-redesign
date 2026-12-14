@@ -1,0 +1,18 @@
+[
+ {
+  "key": "energi",
+  "label": "Energi og industri"
+ },
+ {
+  "key": "finans",
+  "label": "Finans og bolig"
+ },
+ {
+  "key": "samfunn",
+  "label": "Samfunn og mobilitet"
+ },
+ {
+  "key": "produkt",
+  "label": "Produkt og oppstart"
+ }
+]

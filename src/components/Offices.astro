@@ -1,0 +1,41 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Arrow from './Arrow.astro';
+const offices = [
+  {
+    city: 'Oslo',
+    text: 'Vi har moderne kontorer midt i Oslo. Her blir det arrangert mingler, og Magic the Gathering.',
+    street: 'Grønnegata 10', zip: '0350 Oslo',
+    img: '/images/site/oslo-kontor.jpg', w: 2400, h: 1600,
+  },
+  {
+    city: 'Trondheim',
+    text: 'Vårt kontor i Trondheim er under renovasjon, vi venter spent på Fjordgata 2.0.',
+    street: 'Fjordgata 30', zip: '7010 Trondheim',
+    img: '/images/site/trondheim-kontor.jpg', w: 1600, h: 1131,
+  },
+];
+const maps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+<section class="section offices" aria-labelledby="kontorer-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <Eyebrow>To kontorer</Eyebrow>
+        <h2 id="kontorer-title">Oslo og Trondheim</h2>
+      </div>
+    </div>
+    <div class="offices-grid">
+      {offices.map((o, i) => (
+        <article class="office" data-reveal data-reveal-delay={String(i)}>
+          <div class="media"><img src={o.img} alt={`Kontoret i ${o.city}`} width={o.w} height={o.h} loading="lazy" decoding="async" /></div>
+          <h3>Vårt kontor i {o.city}</h3>
+          <p>{o.text}</p>
+          <a class="office-addr" href={maps(`${o.street}, ${o.zip}`)} target="_blank" rel="noopener">
+            <span>{o.street}, {o.zip}</span><Arrow dir="up-right" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+---
+import Logo from './Logo.astro';
+import Isotype from './Isotype.astro';
+import Arrow from './Arrow.astro';
+interface Props { current?: string }
+const { current } = Astro.props;
+
+// Same menu as kodeworks.no. Only "Våre eksperter" and "Våre prosjekter" have pages in this prototype.
+const nav = [
+  { label: 'Våre eksperter', href: '/eksperter', key: 'eksperter' },
+  { label: 'Våre prosjekter', href: '/prosjekter', key: 'prosjekter' },
+  { label: 'Jobbe i KodeWorks' },
+  { label: 'Håndboka' },
+];
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="KodeWorks, til forsiden"><Logo /></a>
+    <nav class="main-nav" aria-label="Hovedmeny">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            {item.href ? (
+              <a class="nav-link" href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+            ) : (
+              <a class="nav-link is-placeholder" aria-disabled="true">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href="#kontakt" class="btn btn-green header-cta">Kontakt oss <Arrow /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åpne meny" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <nav aria-label="Mobilmeny">
+    <ul>
+      {nav.map((item) => (
+        <li>
+          {item.href ? (
+            <a class="m-link" href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+          ) : (
+            <a class="m-link is-placeholder" aria-disabled="true">{item.label}</a>
+          )}
+        </li>
+      ))}
+      <li><a class="m-link" href="#kontakt" data-menu-close>Kontakt oss</a></li>
+    </ul>
+  </nav>
+  <div class="m-foot">
+    <span>Kontakt oss</span>
+    <a href="mailto:post@kodeworks.no">post@kodeworks.no</a>
+    <a href="tel:+4741670269">+47 416 70 269</a>
+  </div>
+  <Isotype class="m-mark" />
+</div>
+
+<script>
+  const root = document.documentElement;
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  let closeTimer: number | undefined;
+
+  function openMenu() {
+    if (!menu || !burger) return;
+    window.clearTimeout(closeTimer);
+    menu.hidden = false;
+    root.classList.add('menu-open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Lukk meny');
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+  }
+  function closeMenu() {
+    if (!menu || !burger || menu.hidden) return;
+    menu.classList.remove('is-open');
+    root.classList.remove('menu-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Åpne meny');
+    closeTimer = window.setTimeout(() => { menu.hidden = true; }, 380);
+  }
+  burger?.addEventListener('click', () => (menu?.hidden ? openMenu() : closeMenu()));
+  menu?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) closeMenu(); });
+
+  // Header: border when scrolled, hide on scroll down, show on scroll up.
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 8);
+    if (root.classList.contains('menu-open') || root.classList.contains('no-scroll')) { lastY = y; return; }
+    if (y > lastY + 6 && y > 260) header?.classList.add('is-hidden');
+    else if (y < lastY - 6 || y < 260) header?.classList.remove('is-hidden');
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+</script>

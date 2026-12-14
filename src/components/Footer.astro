@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+import Isotype from './Isotype.astro';
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark">
+  <div class="container footer-top">
+    <div>
+      <a href="/" class="brand" aria-label="KodeWorks, til forsiden"><Logo /></a>
+      <nav class="footer-nav" aria-label="Bunnmeny">
+        <ul>
+          <li><a class="is-placeholder" aria-disabled="true">Håndboka</a></li>
+          <li><a href="/eksperter">Menneskene</a></li>
+          <li><a href="/prosjekter">Prosjektene</a></li>
+          <li><a href="https://blog.kodeworks.no/" target="_blank" rel="noopener">Blogg</a></li>
+        </ul>
+      </nav>
+    </div>
+    <Isotype class="footer-mark" />
+  </div>
+  <div class="container footer-info">
+    <div>
+      <h4>Kontakt oss</h4>
+      <p><a href="mailto:post@kodeworks.no">post@kodeworks.no</a></p>
+      <p><a href="tel:+4741670269">+47 416 70 269</a></p>
+    </div>
+    <div>
+      <h4>Oslo</h4>
+      <p>Grønnegata 10<br />0350 Oslo</p>
+    </div>
+    <div>
+      <h4>Trondheim</h4>
+      <p>Fjordgata 30<br />7010 Trondheim</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} KodeWorks</span>
+    <a class="is-placeholder" aria-disabled="true">Personvernerklæring</a>
+  </div>
+</footer>

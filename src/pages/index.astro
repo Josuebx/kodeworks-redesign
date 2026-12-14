@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Isotype from '../components/Isotype.astro';
+import Arrow from '../components/Arrow.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import Offices from '../components/Offices.astro';
+import ContactSection from '../components/ContactSection.astro';
+import projects from '../data/projects.json';
+import people from '../data/people.json';
+
+const pick = <T extends { slug: string }>(list: T[], slugs: string[]) =>
+  slugs.map((s) => list.find((x) => x.slug === s)).filter((x): x is T => Boolean(x));
+
+const featured = pick(projects, ['sunlitsea', 'inatur', 'statkraft', 'remarkable']);
+const experts = pick(people, ['thomas-ax-gulbrandsrod', 'filip-henrik-larsen', 'brage-wichstrom', 'simen-moen-storvik']);
+
+const services = [
+  {
+    num: '01', title: 'Utvikling', img: '/images/site/tjeneste-utvikling.jpg',
+    text: 'KodeWorks leverer ekspert konsulenter som dekker alt fra nyutvikling til vedlikehold av eksisterende IT systemer.',
+    cta: 'Snakk med oss om utvikling',
+  },
+  {
+    num: '02', title: 'Team', img: '/images/site/tjeneste-team.jpg',
+    text: 'Har dere behov for at vi tar oss av alt det tekniske i et utviklingsprosjekt? Vi bistår med teams som hjelper deg å levere.',
+    cta: 'Snakk med oss om team',
+  },
+  {
+    num: '03', title: 'AI', img: '/images/site/tjeneste-ai.jpg',
+    text: 'KodeWorks hjelper deg med å implementere AI agenter som effektiviserer din bedrift, og gjør det lettere for deg å fokusere.',
+    cta: 'Snakk med oss om AI',
+  },
+];
+
+const techGroups = [
+  { title: 'Frontend', items: ['React', 'Next', 'Vue', 'Nuxt', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+  { title: 'Mobil', items: ['Flutter', 'Swift', 'Kotlin'] },
+  { title: 'Backend', items: ['Node', 'Java', 'Python', 'C++'] },
+  { title: 'Sky og drift', items: ['Docker', 'Kubernetes', 'AWS', 'GCP', 'Azure'] },
+];
+const techCount = techGroups.reduce((n, g) => n + g.items.length, 0);
+
+const firstProjectNames = (p: (typeof people)[number]) =>
+  p.projects.filter((x) => x.isProject).slice(0, 2).map((x) => x.name).join(' · ');
+---
+<Base title="KodeWorks | Dine prosjekter, våre eksperter">
+  <!-- Hero -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <h1 class="hero-title" id="hero-title">
+        <span class="line"><span>Dine <em>prosjekter</em></span></span>
+        <span class="line"><span><em>Våre</em> eksperter</span></span>
+      </h1>
+      <div class="hero-side" data-reveal>
+        <p class="lead">Vi er en gjeng teknologer som tror på verdiskapning gjennom åpenhet, kompetanse og dedikasjon. Som din teknologipartner er vi opptatt av å forstå dine behov og skape de beste løsningene for deg.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="/prosjekter">Se våre prosjekter <Arrow /></a>
+          <a class="btn btn-outline" href="/eksperter">Møt ekspertene</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="media hero-media" data-reveal>
+      <img src="/images/site/oslo-kontor.jpg" alt="KodeWorks sitt kontor i Oslo" width="2400" height="1600" fetchpriority="high" decoding="async" />
+    </div>
+    <dl class="stats">
+      <div data-reveal><dt>{people.length}</dt><dd>eksperter i Oslo og Trondheim</dd></div>
+      <div data-reveal data-reveal-delay="1"><dt>{projects.length}</dt><dd>prosjekter levert og i drift</dd></div>
+      <div data-reveal data-reveal-delay="2"><dt>3</dt><dd>tjenester: utvikling, team og AI</dd></div>
+      <div data-reveal data-reveal-delay="3"><dt>{techCount}+</dt><dd>teknologier i verktøykassa</dd></div>
+    </dl>
+  </div>
+
+  <LogoMarquee />
+
+  <!-- Services -->
+  <section class="section" aria-labelledby="tjenester-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <Eyebrow>Hva vi gjør</Eyebrow>
+          <h2 id="tjenester-title">Våre tjenester</h2>
+        </div>
+        <p class="section-intro muted">Fra én konsulent til et helt team, og AI som tar unna det repetitive.</p>
+      </div>
+      <div class="services-grid">
+        {services.map((s, i) => (
+          <article class="service" data-reveal data-reveal-delay={String(i)}>
+            <div class="media media-3x2"><img src={s.img} alt={`${s.title} hos KodeWorks`} width="1400" height="933" loading="lazy" decoding="async" /></div>
+            <div class="service-text">
+              <span class="num">{s.num}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <a class="u-link" href="#kontakt">{s.cta} <Arrow /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology -->
+  <section class="section tech on-dark" aria-labelledby="tech-title">
+    <Isotype class="brand-mark" />
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <Eyebrow>Verktøykassa</Eyebrow>
+          <h2 id="tech-title">Teknologi</h2>
+        </div>
+        <p class="section-intro">Vi velger verktøyet etter oppgaven, ikke omvendt.</p>
+      </div>
+      <div class="tech-groups">
+        {techGroups.map((g, i) => (
+          <div class="tech-group" data-reveal data-reveal-delay={String(i)}>
+            <h3>{g.title}</h3>
+            <ul class="chips">{g.items.map((t) => <li class="chip">{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section" aria-labelledby="prosjekter-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <Eyebrow>Utvalgte case</Eyebrow>
+          <h2 id="prosjekter-title">Våre prosjekter</h2>
+        </div>
+        <a class="u-link section-link" href="/prosjekter">Se alle {projects.length} prosjekter <Arrow /></a>
+      </div>
+      <div class="featured-grid">
+        {featured.map((p) => (
+          <a class="project-card" href={`/prosjekter#${p.slug}`} data-reveal>
+            <div class="media"><img src={p.image} alt={p.name} width="1600" height="1067" loading="lazy" decoding="async" /></div>
+            <div class="pc-meta">
+              <span class="pc-sector">{p.sectorLabel}</span>
+              <span class="pc-title">{p.name}</span>
+              <span class="pc-desc">{p.description}</span>
+              <span class="pc-more">Les om prosjektet <Arrow /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Person CTA -->
+  <section class="section" style="padding-top:0" aria-label="Kontaktperson">
+    <div class="container">
+      <div class="person-cta" data-reveal>
+        <div class="media"><img src="/images/site/eirik.jpg" alt="Eirik Larsen" width="960" height="1200" loading="lazy" decoding="async" /></div>
+        <div class="pcta-body">
+          <Eyebrow>Din kontaktperson</Eyebrow>
+          <p class="pcta-quote">Har du et system du trenger hjelp med? <strong>Eirik er klar for å bistå deg.</strong></p>
+          <div class="pcta-contact">
+            <p class="name">Eirik Larsen</p>
+            <a href="mailto:eirik@kodeworks.no">eirik@kodeworks.no</a>
+            <a href="tel:+4741670269">+47 416 70 269</a>
+          </div>
+          <div class="pcta-actions">
+            <a class="btn btn-green" href="#kontakt">Kontakt oss <Arrow /></a>
+            <a class="u-link" href="/eksperter#eirik-larsen">Eiriks prosjekter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experts preview -->
+  <section class="section" style="padding-top:0" aria-labelledby="eksperter-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <Eyebrow>Menneskene</Eyebrow>
+          <h2 id="eksperter-title">Våre eksperter</h2>
+        </div>
+        <a class="u-link section-link" href="/eksperter">Se alle {people.length} eksperter <Arrow /></a>
+      </div>
+      <ul class="people-grid">
+        {experts.map((e, i) => (
+          <li data-reveal data-reveal-delay={String(i)}>
+            <a class="person" href={`/eksperter#${e.slug}`}>
+              <div class="media"><img src={e.image} alt={e.name} width="720" height="900" loading="lazy" decoding="async" /></div>
+              <div class="person-name"><h3>{e.name}</h3></div>
+              {firstProjectNames(e) && <p>{firstProjectNames(e)}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Offices />
+  <ContactSection />
+</Base>

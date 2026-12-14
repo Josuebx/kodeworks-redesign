@@ -1,0 +1,27 @@
+---
+const logos = [
+  ['fremtind.png', 'Fremtind'], ['dnb.png', 'DNB'], ['ruter.png', 'Ruter'], ['thales.png', 'Thales'],
+  ['kongsberg.png', 'Kongsberg'], ['remarkable.png', 'reMarkable'], ['statkraft.png', 'Statkraft'], ['klp.png', 'KLP'],
+  ['obos.png', 'OBOS'], ['technip.png', 'TechnipFMC'], ['avinor.png', 'Avinor'], ['inatur.svg', 'Inatur'],
+  ['aize.svg', 'Aize'], ['bitfix.png', 'Bitfix Helse'], ['bn.png', 'BN Entreprenør'], ['elporten.png', 'Elporten'],
+  ['gintel.svg', 'Gintel'], ['kilter.png', 'Kilter'], ['lilbit2.webp', 'lilbit'], ['moller.png', 'Møller Mobility Group'],
+  ['thomson.png', 'Thomson Reuters'],
+];
+---
+<section class="logos" aria-labelledby="kunder-title">
+  <div class="container logos-head">
+    <h2 id="kunder-title" class="eyebrow">Våre kunder</h2>
+    <p>{logos.length} selskaper vi har levert til</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {logos.map(([file, name]) => (
+            <li><img src={`/logos/${file}`} alt={copy === 0 ? name : ''} decoding="async" /></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

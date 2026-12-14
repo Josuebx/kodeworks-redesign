@@ -1,0 +1,103 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Isotype from './Isotype.astro';
+import Arrow from './Arrow.astro';
+---
+<section class="section contact on-dark" id="kontakt" aria-labelledby="kontakt-title">
+  <Isotype class="brand-mark" />
+  <div class="container contact-grid">
+    <div>
+      <Eyebrow>Kontakt oss</Eyebrow>
+      <h2 id="kontakt-title">La oss ta en prat</h2>
+      <p class="contact-intro">Vil du ha rask hjelp eller ekspertråd? Ta kontakt med oss så hjelper vi deg.</p>
+      <div class="contact-lines">
+        <a href="mailto:post@kodeworks.no">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" stroke="currentColor" stroke-width="1.4"/><path d="m2 4.5 8 6.5 8-6.5" stroke="currentColor" stroke-width="1.4"/></svg>
+          post@kodeworks.no
+        </a>
+        <a href="tel:+4741670269">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 2h3l1.5 4-2 1.3a10 10 0 0 0 6 6l1.3-2 4 1.5v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 2.6 3.7 1.6 1.6 0 0 1 4.2 2Z" stroke="currentColor" stroke-width="1.4"/></svg>
+          +47 416 70 269
+        </a>
+      </div>
+      <div class="media contact-photo"><img src="/images/site/kontoret.jpg" alt="Lounge på KodeWorks-kontoret" width="800" height="1067" loading="lazy" decoding="async" /></div>
+    </div>
+
+    <div>
+      <form class="form" data-contact-form novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-name">Navn <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Ditt navn" required aria-describedby="cf-name-err" />
+            <p class="field-error" id="cf-name-err" hidden>Skriv inn navnet ditt.</p>
+          </div>
+          <div class="field">
+            <label for="cf-email">E-post <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="din@epost.no" required aria-describedby="cf-email-err" />
+            <p class="field-error" id="cf-email-err" hidden>Skriv inn en gyldig e-postadresse.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-phone">Telefon</label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="Ditt telefonnummer" />
+        </div>
+        <div class="field">
+          <label for="cf-msg">Melding <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="cf-msg" name="message" placeholder="Fortell oss kort hva du trenger hjelp med" required aria-describedby="cf-msg-err"></textarea>
+          <p class="field-error" id="cf-msg-err" hidden>Skriv en kort melding til oss.</p>
+        </div>
+        <div class="form-foot">
+          <p class="form-note">Vi svarer som regel innen én arbeidsdag.</p>
+          <button type="submit" class="btn btn-lime">Send melding <Arrow /></button>
+        </div>
+      </form>
+      <div class="form-success" data-form-success role="status" tabindex="-1" hidden>
+        <h3>Takk for din henvendelse!</h3>
+        <p>Vi tar kontakt med deg så snart som mulig.</p>
+        <button type="button" class="btn btn-lime" data-form-reset>Send en ny melding</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const success = document.querySelector<HTMLElement>('[data-form-success]');
+  const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+  function setError(field: HTMLInputElement | HTMLTextAreaElement, bad: boolean) {
+    field.setAttribute('aria-invalid', String(bad));
+    const err = document.getElementById(`${field.id}-err`);
+    if (err) err.hidden = !bad;
+  }
+  function check(field: HTMLInputElement | HTMLTextAreaElement) {
+    const v = field.value.trim();
+    const bad = field.type === 'email' ? !emailOk(v) : field.required && v.length === 0;
+    setError(field, bad);
+    return !bad;
+  }
+
+  if (form && success) {
+    const required = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+    required.forEach((f) => {
+      f.addEventListener('blur', () => { if (f.value.trim()) check(f); });
+      f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const results = required.map(check);
+      const firstBad = required.find((_, i) => !results[i]);
+      if (firstBad) { firstBad.focus(); return; }
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+    success.querySelector('[data-form-reset]')?.addEventListener('click', () => {
+      form.reset();
+      required.forEach((f) => setError(f, false));
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  }
+</script>

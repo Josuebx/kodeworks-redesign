@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import ContactSection from '../components/ContactSection.astro';
+import projects from '../data/projects.json';
+import sectors from '../data/sectors.json';
+
+const filters = [
+  { key: 'alle', label: 'Alle', count: projects.length },
+  ...sectors.map((s) => ({ key: s.key, label: s.label, count: projects.filter((p) => p.sector === s.key).length })),
+];
+const dialogData = JSON.stringify(projects);
+---
+<Base title="Våre prosjekter | KodeWorks" current="prosjekter"
+  description="Et utvalg av prosjektene KodeWorks har levert for kunder som DNB, Statkraft, Avinor, reMarkable og Sunlit Sea.">
+  <section class="page-hero container">
+    <nav class="crumbs" aria-label="Brødsmuler"><a href="/">KodeWorks</a><span aria-hidden="true">/</span><span>Prosjekter</span></nav>
+    <div class="page-hero-grid">
+      <h1>Våre <em>prosjekter</em></h1>
+      <p class="lead" data-reveal>Fra flytende solcelleparker og maritim simulering til bank, luftfart og GPS for hunder. Her er et utvalg av det vi har bygget sammen med kundene våre.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: var(--section)" aria-label="Prosjektliste">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filtrer etter bransje">
+        {filters.map((f, i) => (
+          <button type="button" class="filter" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label} <span class="count">{f.count}</span>
+          </button>
+        ))}
+      </div>
+      <p class="result-count" aria-live="polite" data-result-count>{projects.length} prosjekter</p>
+    </div>
+
+    <ul class="project-grid">
+      {projects.map((p) => (
+        <li data-card data-sector={p.sector}>
+          <button type="button" class="pcard-btn" data-open={p.slug} aria-haspopup="dialog" aria-label={`Les om ${p.name}`}>
+            <span class="media"><img src={p.image} alt="" width="1600" height="1067" loading="lazy" decoding="async" /></span>
+            <span class="pcard-meta">
+              <span class="pc-sector">{p.sectorLabel}</span>
+              <span class="pcard-title">{p.name}</span>
+              <span class="pcard-desc">{p.description}</span>
+              {p.tech.length > 0 && (
+                <span class="tags">
+                  {p.tech.slice(0, 4).map((t) => <span class="tag">{t}</span>)}
+                  {p.tech.length > 4 && <span class="tag tag-more">+{p.tech.length - 4}</span>}
+                </span>
+              )}
+              <span class="pcard-open">Les mer <Arrow /></span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <dialog class="project-dialog" data-dialog aria-labelledby="pd-title">
+    <div class="pd-inner" tabindex="-1" autofocus>
+      <button type="button" class="pd-close" data-close aria-label="Lukk">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m3 3 14 14M17 3 3 17" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="media pd-media"><img data-pd-img src="" alt="" width="1600" height="1067" /></div>
+      <div class="pd-body">
+        <p class="pc-sector" data-pd-sector></p>
+        <h2 id="pd-title" data-pd-title></h2>
+        <p class="pd-lead" data-pd-desc></p>
+        <div class="pd-text" data-pd-text></div>
+        <div class="pd-block" data-pd-tech-wrap>
+          <h3>Teknologi</h3>
+          <ul class="tags" data-pd-tech></ul>
+        </div>
+        <div class="pd-block" data-pd-people-wrap>
+          <h3>Eksperter på prosjektet</h3>
+          <ul class="pd-people" data-pd-people></ul>
+        </div>
+        <div class="pd-cta">
+          <p>Har du et lignende prosjekt?</p>
+          <a class="btn btn-green" href="#kontakt" data-pd-contact>Kontakt oss <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <ContactSection />
+  <script is:inline type="application/json" id="project-data" set:html={dialogData}></script>
+</Base>
+
+<script>
+  type Expert = { slug: string; name: string; image: string };
+  type Project = {
+    slug: string; name: string; sector: string; sectorLabel: string; description: string;
+    body: string[]; image: string; tech: string[]; experts: Expert[];
+  };
+
+  const root = document.documentElement;
+  const data: Project[] = JSON.parse(document.getElementById('project-data')?.textContent || '[]');
+  const bySlug = new Map(data.map((p) => [p.slug, p]));
+  const dlg = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
+  const q = <T extends HTMLElement>(sel: string) => dlg.querySelector<T>(sel)!;
+  let pendingScroll: string | null = null;
+
+  // ---------- Filters ----------
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
+  const count = document.querySelector<HTMLElement>('[data-result-count]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    let n = 0;
+    cards.forEach((card) => {
+      const show = f === 'alle' || card.dataset.sector === f;
+      card.hidden = !show;
+      if (show) {
+        n++;
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+      }
+    });
+    if (count) count.textContent = `${n} ${n === 1 ? 'prosjekt' : 'prosjekter'}`;
+  }));
+
+  // ---------- Dialog ----------
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function fill(p: Project) {
+    const img = q<HTMLImageElement>('[data-pd-img]');
+    img.src = p.image;
+    img.alt = p.name;
+    q('[data-pd-sector]').textContent = p.sectorLabel;
+    q('[data-pd-title]').textContent = p.name;
+    q('[data-pd-desc]').textContent = p.description;
+    const text = q('[data-pd-text]');
+    text.replaceChildren(...p.body.map((t) => el('p', '', t)));
+    text.hidden = p.body.length === 0;
+
+    const tech = q('[data-pd-tech]');
+    tech.replaceChildren(...p.tech.map((t) => { const li = el('li'); li.append(el('span', 'tag', t)); return li; }));
+    q('[data-pd-tech-wrap]').hidden = p.tech.length === 0;
+
+    const ppl = q('[data-pd-people]');
+    ppl.replaceChildren(...p.experts.map((e) => {
+      const li = el('li');
+      const a = el('a');
+      a.href = `/eksperter#${e.slug}`;
+      const im = el('img');
+      im.src = e.image; im.alt = ''; im.width = 36; im.height = 36; im.loading = 'lazy';
+      a.append(im, document.createTextNode(e.name));
+      li.append(a);
+      return li;
+    }));
+    q('[data-pd-people-wrap]').hidden = p.experts.length === 0;
+    const body = q('.pd-body');
+    body.scrollTop = 0;
+    q('.pd-inner').scrollTop = 0;
+  }
+
+  function openProject(slug: string) {
+    const p = bySlug.get(slug);
+    if (!p) return;
+    // Make sure the card is visible even if a filter hides it.
+    fill(p);
+    if (!dlg.open) dlg.showModal();
+    root.classList.add('no-scroll');
+    if (location.hash !== `#${slug}`) history.replaceState(null, '', `#${slug}`);
+  }
+
+  dlg.addEventListener('close', () => {
+    root.classList.remove('no-scroll');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (pendingScroll) {
+      const target = document.getElementById(pendingScroll);
+      pendingScroll = null;
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  q('[data-close]').addEventListener('click', () => dlg.close());
+  q('[data-pd-contact]').addEventListener('click', (e) => {
+    e.preventDefault();
+    pendingScroll = 'kontakt';
+    dlg.close();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) =>
+    btn.addEventListener('click', () => openProject(btn.dataset.open || '')));
+
+  const fromHash = () => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    if (bySlug.has(slug)) openProject(slug);
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>
